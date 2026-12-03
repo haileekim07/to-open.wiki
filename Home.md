@@ -1,35 +1,30 @@
-C:\Users\Administrator\Downloads\My-Portfolio-main>npm install --legacy-peer-deps
-npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
-
-added 182 packages, and audited 189 packages in 2m
-
-38 packages are looking for funding
-  run `npm fund` for details
-
-found 0 vulnerabilities
-npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
-npm warn install-scripts   @google/genai@2.32.0 (preinstall: echo 'preinstall: no-op')
-npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
-npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
-npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
-npm warn install-scripts
-npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
-
-C:\Users\Administrator\Downloads\My-Portfolio-main>npm run build
-
-> react-example@0.0.0 build
-> vite build
-
-(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
-  - `__dirname` (vite.config.ts:21:40). Use `import.meta.dirname` instead
-Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
-vite v8.4.1 building client environment for production...
-✓ 6 modules transformed.
-computing gzip size...
-dist/index.html                  1.63 kB │ gzip:  0.74 kB
-dist/assets/index-VIRhYvIr.css  24.72 kB │ gzip:  5.48 kB
-dist/assets/index-CREhZ3C6.js   49.90 kB │ gzip: 11.67 kB
-
-✓ built in 519ms
-
-C:\Users\Administrator\Downloads\My-Portfolio-main>
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frances Lian Cedillo — Aspiring IT Professional</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Frances Lian Cedillo, Aspiring IT Professional with hands-on experience in IT operations, technical support, database basics, and visual graphic design."
+    />
+    <meta property="og:title" content="Frances Lian Cedillo — Aspiring IT Professional" />
+    <meta
+      property="og:description"
+      content="Personal portfolio of Frances Lian Cedillo, Aspiring IT Professional specializing in IT operations, technical support, and visual design."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/My-Portfolio/assets/index-CREhZ3C6.js"></script>
+    <link rel="stylesheet" crossorigin href="/My-Portfolio/assets/index-VIRhYvIr.css">
+  </head>
+  <body class="bg-[#FFF1F5] text-[#231720] antialiased selection:bg-[#BE185D] selection:text-white">
+    <div id="app"></div>
+  </body>
+</html>
