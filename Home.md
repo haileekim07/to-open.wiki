@@ -1,30 +1,42 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Frances Lian Cedillo — Aspiring IT Professional</title>
-    <meta
-      name="description"
-      content="Personal portfolio of Frances Lian Cedillo, Aspiring IT Professional with hands-on experience in IT operations, technical support, database basics, and visual graphic design."
-    />
-    <meta property="og:title" content="Frances Lian Cedillo — Aspiring IT Professional" />
-    <meta
-      property="og:description"
-      content="Personal portfolio of Frances Lian Cedillo, Aspiring IT Professional specializing in IT operations, technical support, and visual design."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/My-Portfolio/assets/index-CREhZ3C6.js"></script>
-    <link rel="stylesheet" crossorigin href="/My-Portfolio/assets/index-VIRhYvIr.css">
-  </head>
-  <body class="bg-[#FFF1F5] text-[#231720] antialiased selection:bg-[#BE185D] selection:text-white">
-    <div id="app"></div>
-  </body>
-</html>
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import fs from 'fs';
+import path from 'path';
+import {defineConfig} from 'vite';
+
+export default defineConfig(() => {
+  return {
+    base: '/My-Portfolio./',
+    plugins: [
+      react(),
+      tailwindcss(),
+
+      {
+        name: 'copy-unbundled-src-assets',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distAssets = path.resolve(distDir, 'src/assets');
+          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+        },
+      },
+    ],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, '.'),
+      },
+    },
+    server: {
+
+      hmr: process.env.DISABLE_HMR !== 'true',
+
+      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+    },
+  };
+});
