@@ -1,32 +1,35 @@
-npm error code ERESOLVE
-npm error ERESOLVE could not resolve
-npm error
-npm error Found: esbuild@0.25.12
-npm error node_modules/esbuild
-npm error   dev esbuild@"^0.25.0" from the root project
-npm error
-npm error Could not resolve dependency:
-npm error peerOptional esbuild@"^0.27.0 || ^0.28.0" from vite@8.4.1
-npm error node_modules/vite
-npm error   vite@"^8.3.0" from the root project
-npm error   peer vite@"^5.2.0 || ^6 || ^7 || ^8" from @tailwindcss/vite@4.3.5
-npm error   node_modules/@tailwindcss/vite
-npm error     @tailwindcss/vite@"^4.3.3" from the root project
-npm error   1 more (@vitejs/plugin-react)
-npm error
-npm error Conflicting peer dependency: esbuild@0.28.2
-npm error node_modules/tsx/node_modules/esbuild
-npm error   peerOptional esbuild@"^0.27.0 || ^0.28.0" from vite@8.4.1
-npm error   node_modules/vite
-npm error     vite@"^8.3.0" from the root project
-npm error     peer vite@"^5.2.0 || ^6 || ^7 || ^8" from @tailwindcss/vite@4.3.5
-npm error     node_modules/@tailwindcss/vite
-npm error       @tailwindcss/vite@"^4.3.3" from the root project
-npm error     1 more (@vitejs/plugin-react)
-npm error
-npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
-npm error
-npm error
-npm error For a full report see:
-npm error C:\Users\Administrator\AppData\Local\npm-cache\_logs\2026-12-03T12_34_07_419Z-eresolve-report.txt
-npm error A complete log of this run can be found in: C:\Users\Administrator\AppData\Local\npm-cache\_logs\2026-12-03T12_34_07_419Z-debug-0.log
+C:\Users\Administrator\Downloads\My-Portfolio-main>npm install --legacy-peer-deps
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 182 packages, and audited 189 packages in 2m
+
+38 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @google/genai@2.32.0 (preinstall: echo 'preinstall: no-op')
+npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+C:\Users\Administrator\Downloads\My-Portfolio-main>npm run build
+
+> react-example@0.0.0 build
+> vite build
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:21:40). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building client environment for production...
+✓ 6 modules transformed.
+computing gzip size...
+dist/index.html                  1.63 kB │ gzip:  0.74 kB
+dist/assets/index-VIRhYvIr.css  24.72 kB │ gzip:  5.48 kB
+dist/assets/index-CREhZ3C6.js   49.90 kB │ gzip: 11.67 kB
+
+✓ built in 519ms
+
+C:\Users\Administrator\Downloads\My-Portfolio-main>
